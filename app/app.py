@@ -99,9 +99,8 @@ def label(name: str, row: pd.DataFrame) -> str:
 def gauge(p: float, threshold: float) -> go.Figure:
     """A speedometer-style risk gauge."""
     fig = go.Figure(go.Indicator(
-        mode="gauge+number",
+        mode="gauge",  # draw the arc only; we add the number ourselves below
         value=p * 100,
-        number={"suffix": "%", "valueformat": ".0f", "font": {"size": 46}},
         gauge={
             "axis": {"range": [0, 100], "ticksuffix": "%"},
             "bar": {"color": risk_color(p, threshold), "thickness": 0.3},
@@ -113,10 +112,15 @@ def gauge(p: float, threshold: float) -> go.Figure:
             "threshold": {"line": {"color": "#3D405B", "width": 4}, "value": threshold * 100},
         },
     ))
+    # Our own label, pinned to the horizontal center of the chart
+    fig.add_annotation(
+        x=0.5, y=0.12, xref="paper", yref="paper",
+        text=f"{p:.0%}", showarrow=False,
+        font={"size": 46, "color": "#1D2B45"},
+    )
     fig.update_layout(height=300, margin=dict(l=35, r=35, t=20, b=30),
                       paper_bgcolor="rgba(0,0,0,0)")
     return fig
-
 
 @st.cache_resource  # load the model once, not on every click
 def get_bundle():
