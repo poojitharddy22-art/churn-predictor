@@ -34,6 +34,8 @@ would substitute its own.
 - **Batch scoring**: upload a customer list, get a ranked call list as CSV
 - **Adjustable threshold**: match the number of flagged customers to the team's budget
 
+![Batch scoring](reports/figures/app_list.png)
+
 ## How it works
 ```
 raw CSV → clean (data.py) → one-hot encode + scale (features.py)
@@ -90,11 +92,26 @@ into `data/raw/telco_churn.csv`, then run `python src/train_final.py`.
 - Cost figures are assumptions.
 
 ## What I learned
-<!-- ✏️ Rewrite in your own words: this is the part employers read most closely -->
-- Why accuracy is misleading on imbalanced data, and how precision/recall trade off
-- How to prevent data leakage with pipelines and proper train/test splits
-- That a simpler model can match a complex one, and choosing a threshold can matter more than choosing a model
-- Turning a model into a tool non-technical people can use
+This was my first end-to-end machine learning project, and a few things surprised me:
+
+- **Accuracy can lie.** A model that predicts "nobody leaves" scores 74% accuracy and
+  catches zero churners. Learning to look at precision and recall instead changed how I
+  judge every model.
+- **Data is messier than it looks.** `TotalCharges` loaded as text because 11 new
+  customers had a blank space instead of a number. Small issues like this can quietly
+  break a model if you don't explore the data first.
+- **The simpler model was the right choice.** XGBoost and logistic regression scored
+  almost the same, so I picked the one I could actually explain to a manager.
+- **Choosing the cut-off mattered more than choosing the model.** Lowering the threshold
+  from 0.5 to 0.15 caught far more churners and cut the estimated cost by about 36%. I
+  had to think about it as a business trade-off, not just a math problem.
+- **Real users will try things the data never had.** While testing the app, I noticed it
+  let me pick "Fiber optic" internet with "No internet service" add-ons, an impossible
+  customer. I added input checks so the app only accepts combinations that can exist.
+- **A model isn't useful until someone can use it.** Building the Streamlit app, with
+  explanations and what-if offers, taught me to think about the person on the other side
+  of the screen.
 
 ## Author
-Poojitha Reddy · [GitHub](https://github.com/poojitharddy22-art) · <!-- ✏️ LinkedIn link -->
+**Poojitha Reddy**: aspiring AI/ML engineer, learning by building practical projects.
+[GitHub](https://github.com/poojitharddy22-art) · 

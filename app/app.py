@@ -187,8 +187,8 @@ with tab_one:
             support = st.selectbox("Tech support", addon_opts)
         with c3:
             st.markdown("**📺 Services & household**")
-            tv = st.selectbox("Streaming TV", opts["StreamingTV"])
-            movies = st.selectbox("Streaming movies", opts["StreamingMovies"])
+            tv = st.selectbox("Streaming TV", addon_opts)
+            movies = st.selectbox("Streaming movies", addon_opts)
             phone = st.radio("Phone service", opts["PhoneService"], index=1, horizontal=True)
             line_opts = ["No phone service"] if phone == "No" else ["No", "Yes"]
             lines = st.selectbox("Multiple lines", line_opts)
