@@ -171,16 +171,23 @@ with tab_one:
         with c2:
             st.markdown("**🌐 Internet & add-ons**")
             internet = st.radio("Internet service", opts["InternetService"], index=1, horizontal=True)
-            security = st.selectbox("Online security", opts["OnlineSecurity"])
-            backup = st.selectbox("Online backup", opts["OnlineBackup"])
-            protection = st.selectbox("Device protection", opts["DeviceProtection"])
-            support = st.selectbox("Tech support", opts["TechSupport"])
+            # Add-ons only make sense with internet: lock them when there is none
+            if internet == "No":
+                addon_opts = ["No internet service"]
+                st.caption("No internet, so no add-ons.")
+            else:
+                addon_opts = ["No", "Yes"]
+            security = st.selectbox("Online security", addon_opts)
+            backup = st.selectbox("Online backup", addon_opts)
+            protection = st.selectbox("Device protection", addon_opts)
+            support = st.selectbox("Tech support", addon_opts)
         with c3:
             st.markdown("**📺 Services & household**")
             tv = st.selectbox("Streaming TV", opts["StreamingTV"])
             movies = st.selectbox("Streaming movies", opts["StreamingMovies"])
             phone = st.radio("Phone service", opts["PhoneService"], index=1, horizontal=True)
-            lines = st.selectbox("Multiple lines", opts["MultipleLines"])
+            line_opts = ["No phone service"] if phone == "No" else ["No", "Yes"]
+            lines = st.selectbox("Multiple lines", line_opts)
             senior = st.toggle("Senior citizen")
             partner = st.radio("Partner", opts["Partner"], horizontal=True)
             dependents = st.radio("Dependents", opts["Dependents"], horizontal=True)
