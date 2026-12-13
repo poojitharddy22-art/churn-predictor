@@ -5,8 +5,7 @@ customer, and suggests which retention offer would most reduce their risk.
 
 ![App screenshot](reports/figures/app_single.png)
 
-<!-- ✏️ After 7.5, replace the line above with your demo GIF:
-![Demo](reports/figures/demo.gif) -->
+![Demo](reports/figures/churn_demo.gif)
 
 ## The business problem
 Subscription companies lose customers every month, and winning new ones costs far

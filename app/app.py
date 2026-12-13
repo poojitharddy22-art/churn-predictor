@@ -162,7 +162,7 @@ tab_one, tab_batch = st.tabs(["🧍 Single customer", "📂 Customer list"])
 
 # ================================================================ single customer
 with tab_one:
-    with st.expander("✏️ Customer details", expanded=True):
+    with st.expander("✏️ Customer details", expanded=False):
         c1, c2, c3 = st.columns(3)
         with c1:
             st.markdown("**💳 Account**")
